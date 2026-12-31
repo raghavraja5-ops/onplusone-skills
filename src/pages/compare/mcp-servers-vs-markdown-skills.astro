@@ -1,0 +1,91 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import NewsletterBar from "../../components/NewsletterBar.astro";
+import { buildGuideJsonLd, guideByPath } from "../../lib/guides";
+
+const guide = guideByPath("/compare/mcp-servers-vs-markdown-skills/");
+const jsonLd = buildGuideJsonLd(guide);
+---
+
+<BaseLayout
+  title={guide.title}
+  description={guide.description}
+  canonicalPath={guide.path}
+  jsonLd={jsonLd}
+  current="guides"
+>
+  <article class="article">
+    <p class="crumb">
+      <a href="/">Skills</a>
+      <span> / </span>
+      <span>Compare</span>
+    </p>
+    <h1>{guide.title}</h1>
+    <section class="answer-box" aria-labelledby="direct-answer">
+      <p class="answer-label" id="direct-answer">Direct answer</p>
+      <p>{guide.directAnswer}</p>
+    </section>
+
+    <div class="prose">
+      <h2>Comparison</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Question</th>
+            <th>Markdown SKILL.md</th>
+            <th>MCP server</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>What it provides</td>
+            <td>A procedure: inputs, steps, gates, and failure modes</td>
+            <td>A live tool the agent can call</td>
+          </tr>
+          <tr>
+            <td>Works offline from other systems</td>
+            <td>Yes. The operator can paste the file into any model</td>
+            <td>No. The server must be connected and authorized</td>
+          </tr>
+          <tr>
+            <td>Best operator jobs</td>
+            <td>
+              <a href="/skills/founders-office/board-deck-prep/">Board Deck Prep</a>,
+              <a href="/skills/ops-decision-making/grilling/">Grilling</a>,
+              and
+              <a href="/skills/founders-office/copy-editing/">Copy Editing</a>
+            </td>
+            <td>
+              Live lookups used by
+              <a href="/skills/research-intel/firecrawl-buying-signal-scraper/">buying-signal research</a>
+              and pricing monitors
+            </td>
+          </tr>
+          <tr>
+            <td>Failure mode if used alone</td>
+            <td>The agent may invent current facts it cannot check</td>
+            <td>The agent can fetch data with no quality gate</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Pair a skill with a tool when the procedure needs live evidence. Keep the skill as the
+        decision layer, and call the MCP server only for the lookup the skill names.
+      </p>
+    </div>
+
+    <section class="faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">FAQ</h2>
+      {
+        guide.faqs.map((faq) => (
+          <details class="faq-item">
+            <summary>{faq.question}</summary>
+            <p>{faq.answer}</p>
+          </details>
+        ))
+      }
+    </section>
+
+    <NewsletterBar />
+  </article>
+</BaseLayout>

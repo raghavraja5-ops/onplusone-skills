@@ -166,6 +166,121 @@ Inferred: none. The page did not state a motive.
 Alert: packaging and price shift. Credits this cycle: 2.`,
     note: "Synthetic public pricing pages. The skill diffs dated Markdown snapshots and reports only observed changes.",
   },
+  "board-deck-prep": {
+    before: `Metrics dump: ARR up, pipeline "fine", burn up.
+Founder notes: shipped onboarding, lost two deals, hiring behind.
+Ask: "Need the board's support on growth."
+28 slides of screenshots.`,
+    after: `10-slide narrative for December.
+Scoreboard: ARR $1.42M vs plan $1.50M. Pipeline coverage 2.2x vs 3.1x last month. Runway 11 months.
+Narrative: onboarding shipped, coverage missed, board must decide whether to pause the second AE hire.
+Asks:
+- RED: Approve pausing the AE hire until coverage returns to 3.0x.
+- YELLOW: Advice on whether to reopen pricing for mid-market.
+- GREEN: FYI that the security packet is in review.`,
+    note: "Synthetic board pack. The skill cuts the slide dump to a 10-slide narrative with tagged asks.",
+  },
+  "investor-update-writer": {
+    before:
+      "Huge month. The team crushed it. Pipeline is exploding. Would love intros to anyone in logistics. More soon!",
+    after: `December update, 248 words.
+
+Highlights: onboarding shipped; two expansions closed at $18k ARR.
+Lowlights: two mid-market deals lost on security review; AE hire still open.
+KPI table: ARR $1.42M vs plan $1.50M. Burn $92k. Runway 11 months.
+Ask: intro to the VP Finance at Northline Freight, who owns the invoice queue we already mapped.
+Last month ask: security packet. Status: in review, slipped one week.`,
+    note: "Synthetic investor email. The skill replaces spin with a KPI table, lowlights, and a named ask.",
+  },
+  "competitor-battlecard": {
+    before:
+      "They are expensive and support is bad. We win on AI. Ask them why they have no customers.",
+    after: `Competitor N battlecard, sources checked 31 Dec 2026.
+Best fit: mid-market finance teams that want a suite.
+Landmine: SSO gated to Business. Source: /pricing, 31 Dec 2026.
+Review quote: "Export takes a support ticket." G2, Nov 2026.
+Trap question: "Is SSO included on the tier we were quoted?"
+Talk track: "If the security review needs SSO on day one, confirm the tier in writing."
+Do not claim: we do not have their payroll module.`,
+    note: "Synthetic battlecard. Landmines and trap questions stay sourced and dated.",
+  },
+  "hiring-scorecard-builder": {
+    before:
+      "Need a rockstar operator who can wear many hats and own GTM. Culture fit is everything.",
+    after: `Mission: stand up founder-led outbound for mid-market finance teams.
+90-day outcomes:
+1. Ship the first sequence and book 12 qualified meetings.
+2. Document the qualification rubric the founder can reuse.
+3. Hold unverified sends at zero.
+Rubric: research, copy quality, pipeline hygiene, founder communication. Each scored 1-4.
+Take-home: 90-minute rewrite of a weak sequence against the gates.
+Disqualifier: cannot show a verified-send workflow.`,
+    note: "Synthetic hiring brief. Adjectives become 90-day outcomes, a rubric, and a take-home.",
+  },
+  "qbr-one-pager": {
+    before:
+      "QBR deck: 16 product slides. The team loves the platform. Let's talk expansion.",
+    after: `Goal: cut invoice exception handling from 4 days to 1 day.
+Usage: 18 of 22 seats active. Core action up 31% vs last quarter.
+ROI proof: cycle time 4.0 days to 1.6 days, confirmed by the ops lead on 12 Dec.
+Risk: 4 unused seats on the night shift. Champion unchanged.
+Expansion trigger: night-shift team starts in January, needs 6 more seats.
+Decision: confirm night-shift rollout date.`,
+    note: "Synthetic QBR. Usage, confirmed ROI, risk, and one expansion trigger replace the product tour.",
+  },
+  "sales-call-debrief": {
+    before:
+      "Great call. They loved the demo. Follow up next week.",
+    after: `MEDDPICC: Metrics partial. Buyer said exceptions take 4 days. Economic buyer missing. Decision process: security then finance.
+Champion strength: coach. The ops lead will intro finance, not sell internally.
+Hidden objection: "Security reviews usually slip a month."
+Blocking gap: economic buyer.
+Next-step email: recap the 4-day cycle time, ask for the finance intro, and propose Thursday for the security packet review.`,
+    note: "Synthetic call debrief. Enthusiasm is not treated as a champion, and the email follows the buyer's words.",
+  },
+  "vendor-negotiation-playbook": {
+    before:
+      "Renewal quote is up 18%. Can you do better on price? Budget is tight.",
+    after: `Notice window: 22 days left.
+Usage: 40 seats paid, 27 active. Analytics module unused.
+Increase: 18% vs 5% cap in the current term.
+BATNA: switch to Vendor B in 6 weeks, switching cost about 30 hours.
+Target: hold price and drop 13 unused seats. Walk-away: 8% increase with unused module removed.
+Counter email: usage facts, cap citation, requested true-up, decision date Friday.`,
+    note: "Synthetic renewal. The skill audits usage and the contract cap before writing the counter-offer.",
+  },
+  "customer-discovery-synthesis": {
+    before:
+      "Talked to a bunch of ops people. Everyone wants a dashboard. Pricing came up a few times.",
+    after: `Sample: 14 interviews, mid-market finance ops.
+1. Exception queue ownership is unclear. 11/14. Quote: "Nobody owns the queue after 6pm."
+2. ERP export breaks weekly. 8/14. Workaround: two analysts rebuild the sheet.
+Willingness to pay: 6/14 already pay a contractor for the rebuild. 5/14 said the idea "sounds useful" with no budget.
+Contradiction: 3/14 have a stable queue and would not switch.
+Implication: test queue ownership before building another dashboard.`,
+    note: "Synthetic discovery set. Pains are ranked with quotes, and interest is split from willingness to pay.",
+  },
+  "weekly-exec-digest": {
+    before:
+      "Busy week, lots of progress. See Slack. Pipeline stuff happened. Need you to review everything.",
+    after: `Friday brief, week of 28 Dec.
+Shipped: onboarding checklist live. Owner: product.
+Blocked: security packet. Owner: founder. Unblock: legal review by Tuesday.
+Decisions needed:
+1. Pause the AE hire until coverage recovers? Recommendation: yes.
+2. Send the investor update Friday or Monday? Recommendation: Friday.
+Carry-forward: last week's CRM cleanup is still open.`,
+    note: "Synthetic Friday brief. Shipped artifacts, blockers, and decisions replace a Slack dump.",
+  },
+  "okr-cascade-planner": {
+    before:
+      "2027 goal: grow a lot. Q1 OKRs: improve product, hire great people, do marketing.",
+    after: `12-month goal: reach $2.4M ARR by 31 Dec 2027.
+Q1 OKR 1: raise mid-market coverage to 3.0x. Baseline 2.2x. Leading indicator: qualified meetings per week. Kill: fewer than 8 meetings for 4 straight weeks.
+Q1 OKR 2: cut onboarding time to 7 days. Baseline 14. Leading indicator: day-3 activation.
+Q1 OKR 3: close the security packet. Binary key result. Kill: legal review not started by 15 Jan.`,
+    note: "Synthetic OKR cascade. Slogans become quarterly key results with leading indicators and kill criteria.",
+  },
 };
 
 export const CHECKER_SLUGS = new Set([

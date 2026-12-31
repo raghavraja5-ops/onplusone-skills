@@ -21,6 +21,22 @@ Byline: Raghav Raja — 0-to-1 GTM & AI Operator
 | Live Pricing & Changelog Diff Monitor (Firecrawl) | [Open](https://skills.onplusone.in/skills/ops-decision-making/firecrawl-pricing-changelog-monitor/) | [SKILL.md](https://skills.onplusone.in/raw/ops-decision-making/firecrawl-pricing-changelog-monitor.md) |
 | Copy Editing (Five Sweeps + AI-Tell Removal) | [Open](https://skills.onplusone.in/skills/founders-office/copy-editing/) | [SKILL.md](https://skills.onplusone.in/raw/founders-office/copy-editing.md) |
 | LinkedIn Media & Visuals (2-Second Editorial Cards) | [Open](https://skills.onplusone.in/skills/founders-office/linkedin-media-and-visuals/) | [SKILL.md](https://skills.onplusone.in/raw/founders-office/linkedin-media-and-visuals.md) |
+| Board Deck Prep | [Open](https://skills.onplusone.in/skills/founders-office/board-deck-prep/) | [SKILL.md](https://skills.onplusone.in/raw/founders-office/board-deck-prep.md) |
+| Investor Update Writer | [Open](https://skills.onplusone.in/skills/founders-office/investor-update-writer/) | [SKILL.md](https://skills.onplusone.in/raw/founders-office/investor-update-writer.md) |
+| Competitor Battlecard | [Open](https://skills.onplusone.in/skills/research-intel/competitor-battlecard/) | [SKILL.md](https://skills.onplusone.in/raw/research-intel/competitor-battlecard.md) |
+| Hiring Scorecard Builder | [Open](https://skills.onplusone.in/skills/founders-office/hiring-scorecard-builder/) | [SKILL.md](https://skills.onplusone.in/raw/founders-office/hiring-scorecard-builder.md) |
+| QBR One-Pager | [Open](https://skills.onplusone.in/skills/gtm-outbound/qbr-one-pager/) | [SKILL.md](https://skills.onplusone.in/raw/gtm-outbound/qbr-one-pager.md) |
+| Sales Call Debrief | [Open](https://skills.onplusone.in/skills/gtm-outbound/sales-call-debrief/) | [SKILL.md](https://skills.onplusone.in/raw/gtm-outbound/sales-call-debrief.md) |
+| Vendor Negotiation Playbook | [Open](https://skills.onplusone.in/skills/ops-decision-making/vendor-negotiation-playbook/) | [SKILL.md](https://skills.onplusone.in/raw/ops-decision-making/vendor-negotiation-playbook.md) |
+| Customer Discovery Synthesis | [Open](https://skills.onplusone.in/skills/research-intel/customer-discovery-synthesis/) | [SKILL.md](https://skills.onplusone.in/raw/research-intel/customer-discovery-synthesis.md) |
+| Weekly Exec Digest | [Open](https://skills.onplusone.in/skills/founders-office/weekly-exec-digest/) | [SKILL.md](https://skills.onplusone.in/raw/founders-office/weekly-exec-digest.md) |
+| OKR Cascade Planner | [Open](https://skills.onplusone.in/skills/ops-decision-making/okr-cascade-planner/) | [SKILL.md](https://skills.onplusone.in/raw/ops-decision-making/okr-cascade-planner.md) |
+
+## Guides
+
+- [Best AI Skills for Founder's Office, EIR & Chief of Staff Operators](https://skills.onplusone.in/guides/ai-skills-for-founders-office-and-eir/)
+- [Cursor Skills vs. Claude Skills for GTM & Ops Operators](https://skills.onplusone.in/compare/cursor-skills-vs-claude-skills-for-operators/)
+- [MCP Servers vs. Markdown SKILL.md Files: When to Use Each](https://skills.onplusone.in/compare/mcp-servers-vs-markdown-skills/)
 
 ## How to use any SKILL.md in Claude, ChatGPT, or Cursor
 
