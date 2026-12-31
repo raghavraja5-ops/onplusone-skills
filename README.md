@@ -46,6 +46,10 @@ Byline: Raghav Raja — 0-to-1 GTM & AI Operator
 
 Each skill page also has **Test in Claude** and **Test in ChatGPT** links that load the raw Markdown URL.
 
+## Standard SKILL.md files
+
+Each skill is also published at `skills/<slug>/SKILL.md` for GitHub browsing and skill installers. Those files are generated from `src/content/skills/` with `npm run sync:skills`.
+
 ## License
 
-MIT. See each skill file for the license line and any adaptation credit.
+MIT. See [LICENSE](LICENSE). See each skill file for any adaptation credit.
