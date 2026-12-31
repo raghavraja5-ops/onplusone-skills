@@ -15,6 +15,11 @@ export const NEWSLETTER = {
   subscribeUrl: "https://onplusoneskills.substack.com/subscribe",
 } as const;
 
+export const UMAMI = {
+  scriptSrc: "https://cloud.umami.is/script.js",
+  websiteId: "39474968-e322-47d0-b403-ea07776e4f13",
+} as const;
+
 export const CATEGORIES = {
   "founders-office": {
     slug: "founders-office",
