@@ -20,10 +20,6 @@ declare global {
   }
 }
 
-function umamiConfigured(): boolean {
-  return Boolean(import.meta.env.PUBLIC_UMAMI_WEBSITE_ID);
-}
-
 function posthogConfigured(): boolean {
   return Boolean(import.meta.env.PUBLIC_POSTHOG_KEY);
 }
@@ -32,9 +28,7 @@ export function track(event: AnalyticsEvent, data?: AnalyticsPayload): void {
   if (typeof window === "undefined") return;
 
   try {
-    if (umamiConfigured()) {
-      window.umami?.track(event, data);
-    }
+    window.umami?.track(event, data);
     if (posthogConfigured()) {
       window.posthog?.capture(event, data);
     }
