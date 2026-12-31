@@ -1,0 +1,22 @@
+{
+  "name": "onplusone-skills",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "OnPlusOne Skills — AEO-optimized hub of AI skills and operator playbooks.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build && node scripts/verify-build.mjs",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.4.0",
+    "astro": "^7.5.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.12",
+    "typescript": "^5.9.3"
+  }
+}

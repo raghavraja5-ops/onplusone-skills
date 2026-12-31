@@ -1,0 +1,232 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+  CATEGORIES,
+  SITE,
+  categoryLabel,
+  formatVerifiedDate,
+  laneBadge,
+  skillPath,
+} from "../lib/site";
+import NewsletterBar from "../components/NewsletterBar.astro";
+import { getSkills, skillSearchBlob } from "../lib/skills";
+
+const skills = await getSkills();
+const categories = Object.values(CATEGORIES);
+const livedCount = skills.filter((skill) => skill.data.source_type === "lived").length;
+const curatedCount = skills.filter((skill) => skill.data.source_type === "curated").length;
+---
+
+<BaseLayout
+  title={SITE.homeTitle}
+  description={SITE.description}
+  canonicalPath="/"
+  current="skills"
+  exactTitle
+>
+  <section class="hero">
+    <h1>AI skills for EIR & Founder's Office</h1>
+    <p class="lede">
+      Playbooks with send gates, verification rules, and failure modes for
+      EIR and Founder's Office operators.
+    </p>
+    <p class="hero-jump">
+      <a href="/skills/gtm-outbound/b2b-outbound/#live-checker">Try the live copy checker</a>
+    </p>
+  </section>
+
+  <section class="toolbar" aria-label="Skill filters">
+    <label class="sr-only" for="skill-search">Search skills</label>
+    <input
+      class="search-input"
+      id="skill-search"
+      name="q"
+      type="search"
+      placeholder="Search skills…"
+      autocomplete="off"
+      spellcheck="false"
+    />
+    <div class="filter-row" role="group" aria-label="Lane">
+      <button class="filter-btn" type="button" data-filter="lane" data-value="all" aria-pressed="true">
+        All ({skills.length})
+      </button>
+      <button class="filter-btn" type="button" data-filter="lane" data-value="lived" aria-pressed="false">
+        Lived Skills ({livedCount})
+      </button>
+      <button class="filter-btn" type="button" data-filter="lane" data-value="curated" aria-pressed="false">
+        Curated ({curatedCount})
+      </button>
+    </div>
+    <label class="category-select-label" for="category-filter">
+      <span class="sr-only">Category</span>
+      <select class="category-select" id="category-filter" name="category">
+        <option value="all">All categories</option>
+        {
+          categories.map((category) => (
+            <option value={category.slug}>{category.label}</option>
+          ))
+        }
+      </select>
+    </label>
+  </section>
+
+  <p class="results-meta" id="results-meta">{skills.length} skills</p>
+  <p class="search-hint">Press <kbd>/</kbd> to search.</p>
+
+  <ul class="skill-list" id="skill-list">
+    {
+      skills.map((skill) => (
+        <li
+          class="skill-item"
+          data-category={skill.data.category}
+          data-lane={skill.data.source_type}
+          data-search={skillSearchBlob(skill)}
+        >
+          <a class="skill-card" href={skillPath(skill.data.category, skill.data.slug)}>
+            <div>
+              <div class="skill-row-top">
+                <h2 class="skill-title">{skill.data.title}</h2>
+                <span class={`badge badge-${skill.data.source_type}`}>
+                  {laneBadge(skill.data.source_type)}
+                </span>
+              </div>
+              <p class="skill-summary">{skill.data.summary}</p>
+              <p class="proof-tag">{skill.data.proof}</p>
+            </div>
+            <div class="skill-side">
+              <span class="pill">{categoryLabel(skill.data.category)}</span>
+              <span class="meta-date">{formatVerifiedDate(skill.data.last_verified)}</span>
+            </div>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="empty-state" id="empty-state" hidden>
+    No skills match that filter. Clear search or choose All to see the full directory.
+  </p>
+
+  <NewsletterBar />
+</BaseLayout>
+
+<script>
+  import { track } from "../lib/analytics";
+
+  const searchInput = document.querySelector<HTMLInputElement>("#skill-search");
+  const categorySelect = document.querySelector<HTMLSelectElement>("#category-filter");
+  const items = Array.from(document.querySelectorAll<HTMLElement>(".skill-item"));
+  const meta = document.querySelector("#results-meta");
+  const empty = document.querySelector<HTMLElement>("#empty-state");
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>(".filter-btn"));
+
+  const allowedCategories = new Set(
+    Array.from(categorySelect?.options ?? []).map((option) => option.value),
+  );
+  const allowedLanes = new Set(["all", "lived", "curated"]);
+
+  const state = {
+    query: "",
+    category: "all",
+    lane: "all",
+  };
+
+  function readUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const category = params.get("category") ?? "all";
+    const lane = params.get("lane") ?? "all";
+    state.category = allowedCategories.has(category) ? category : "all";
+    state.lane = allowedLanes.has(lane) ? lane : "all";
+    state.query = (params.get("q") ?? "").trim().toLowerCase();
+    if (searchInput) searchInput.value = params.get("q") ?? "";
+    if (categorySelect) categorySelect.value = state.category;
+    for (const button of buttons) {
+      button.setAttribute(
+        "aria-pressed",
+        button.dataset.value === state.lane ? "true" : "false",
+      );
+    }
+  }
+
+  function writeUrl() {
+    const params = new URLSearchParams();
+    if (state.category !== "all") params.set("category", state.category);
+    if (state.lane !== "all") params.set("lane", state.lane);
+    if (searchInput?.value.trim()) params.set("q", searchInput.value.trim());
+    const query = params.toString();
+    const next = query ? `${window.location.pathname}?${query}` : window.location.pathname;
+    window.history.replaceState({}, "", next);
+  }
+
+  function applyFilters() {
+    let visible = 0;
+    for (const item of items) {
+      const matchesQuery =
+        state.query.length === 0 ||
+        (item.dataset.search ?? "").includes(state.query);
+      const matchesCategory =
+        state.category === "all" || item.dataset.category === state.category;
+      const matchesLane = state.lane === "all" || item.dataset.lane === state.lane;
+      const show = matchesQuery && matchesCategory && matchesLane;
+      item.hidden = !show;
+      if (show) visible += 1;
+    }
+    if (meta) {
+      meta.textContent = `${visible} skill${visible === 1 ? "" : "s"}`;
+    }
+    if (empty) empty.hidden = visible !== 0;
+  }
+
+  function sync() {
+    applyFilters();
+    writeUrl();
+  }
+
+  readUrl();
+  applyFilters();
+
+  let searchTrackTimer = 0;
+  searchInput?.addEventListener("input", () => {
+    state.query = searchInput.value.trim().toLowerCase();
+    sync();
+    window.clearTimeout(searchTrackTimer);
+    searchTrackTimer = window.setTimeout(() => {
+      if (state.query) track("directory_search", { query: state.query });
+    }, 400);
+  });
+
+  categorySelect?.addEventListener("change", () => {
+    state.category = categorySelect.value;
+    sync();
+  });
+
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      state.lane = button.dataset.value ?? "all";
+      for (const other of buttons) {
+        other.setAttribute("aria-pressed", other === button ? "true" : "false");
+      }
+      sync();
+    });
+  }
+
+  window.addEventListener("popstate", () => {
+    readUrl();
+    applyFilters();
+  });
+
+  window.addEventListener("keydown", (event) => {
+    if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) return;
+    const target = event.target;
+    if (
+      target instanceof HTMLElement &&
+      (target.tagName === "INPUT" ||
+        target.tagName === "TEXTAREA" ||
+        target.tagName === "SELECT" ||
+        target.isContentEditable)
+    ) {
+      return;
+    }
+    event.preventDefault();
+    searchInput?.focus();
+  });
+</script>

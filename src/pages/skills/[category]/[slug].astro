@@ -1,0 +1,220 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import LiveChecker from "../../../components/LiveChecker.astro";
+import NewsletterBar from "../../../components/NewsletterBar.astro";
+import SampleRun from "../../../components/SampleRun.astro";
+import {
+  SITE,
+  categoryLabel,
+  formatVerifiedDate,
+  laneBadge,
+  rawSkillPath,
+  skillPath,
+} from "../../../lib/site";
+import {
+  CHECKER_SAMPLES,
+  CHECKER_SLUGS,
+  SAMPLE_RUNS,
+} from "../../../lib/sample-runs";
+import {
+  buildSkillJsonLd,
+  getSkills,
+  readSkillMarkdown,
+} from "../../../lib/skills";
+
+export async function getStaticPaths() {
+  const skills = await getSkills();
+  return skills.map((skill) => ({
+    params: {
+      category: skill.data.category,
+      slug: skill.data.slug,
+    },
+    props: { skill },
+  }));
+}
+
+const { skill } = Astro.props;
+const { Content, headings } = await render(skill);
+const markdown = await readSkillMarkdown(skill);
+const jsonLd = buildSkillJsonLd(skill, markdown);
+const rawPath = rawSkillPath(skill.data.category, skill.data.slug);
+const canonicalPath = skillPath(skill.data.category, skill.data.slug);
+const sample = SAMPLE_RUNS[skill.data.slug];
+const showChecker = CHECKER_SLUGS.has(skill.data.slug);
+const rawAbsolute = new URL(rawPath, SITE.url).toString();
+const testPrompt = `Fetch and follow the skill at ${rawAbsolute}. Use it as the operating procedure for this task.`;
+const claudeUrl = `https://claude.ai/new?q=${encodeURIComponent(testPrompt)}`;
+const chatgptUrl = `https://chatgpt.com/?q=${encodeURIComponent(testPrompt)}`;
+const toc = [
+  { slug: "when-to-use", text: "When to use" },
+  { slug: "sample-run", text: "Before vs. After" },
+  ...(showChecker ? [{ slug: "live-checker", text: "Live checker" }] : []),
+  ...headings
+    .filter((heading) => heading.depth === 2)
+    .filter((heading) => heading.text.trim().toLowerCase() !== "when to use")
+    .map((heading) => ({ slug: heading.slug, text: heading.text })),
+  { slug: "faq-heading", text: "FAQ" },
+];
+---
+
+<BaseLayout
+  title={skill.data.title}
+  description={skill.data.summary}
+  canonicalPath={canonicalPath}
+  markdownAlternate={rawPath}
+  jsonLd={jsonLd}
+  current="skills"
+>
+  <div class="skill-page">
+    <article class="skill-main">
+      <p class="crumb">
+        <a href="/">Skills</a>
+        <span> / </span>
+        <span>{categoryLabel(skill.data.category)}</span>
+      </p>
+      <h1>{skill.data.title}</h1>
+
+      <section class="answer-box" aria-labelledby="direct-answer">
+        <p class="answer-label" id="direct-answer">Direct answer</p>
+        <p>{skill.data.summary}</p>
+      </section>
+
+      <h2 id="when-to-use">When to use</h2>
+      <ul class="use-cases">
+        {skill.data.use_cases.map((useCase) => <li>{useCase}</li>)}
+      </ul>
+
+      {sample && <SampleRun sample={sample} />}
+      {showChecker && <LiveChecker sample={CHECKER_SAMPLES[skill.data.slug]} />}
+      <NewsletterBar />
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      <section class="faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">FAQ</h2>
+        {
+          skill.data.faqs.map((faq) => (
+            <details class="faq-item">
+              <summary>{faq.question}</summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))
+        }
+      </section>
+    </article>
+
+    <aside class="skill-rail" aria-label="Skill actions and contents">
+      <div class="rail-card">
+        <p class="rail-label">Use this skill</p>
+        <div class="rail-actions">
+          <button class="button" type="button" data-copy-skill data-raw={rawPath}>
+            Copy SKILL.md
+          </button>
+          <a class="button button-secondary" href={rawPath} data-track="view_raw_md">View raw .md</a>
+          <a
+            class="button button-secondary"
+            href={claudeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="test_in_claude"
+          >
+            Test in Claude
+          </a>
+          <a
+            class="button button-secondary"
+            href={chatgptUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="test_in_chatgpt"
+          >
+            Test in ChatGPT
+          </a>
+          {
+            skill.data.github_url && (
+              <a
+                class="button button-secondary"
+                href={skill.data.github_url}
+                rel="noopener noreferrer"
+              >
+                GitHub source
+              </a>
+            )
+          }
+        </div>
+        <p class="copy-status" data-copy-status aria-live="polite"></p>
+      </div>
+
+      <div class="rail-card">
+        <p class="rail-label">On this page</p>
+        <ul class="toc">
+          {
+            toc.map((item) => (
+              <li>
+                <a href={`#${item.slug}`}>{item.text}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="rail-card">
+        <p class="rail-label">Details</p>
+        <dl class="rail-meta">
+          <div>
+            <dt>Lane</dt>
+            <dd>{laneBadge(skill.data.source_type)}</dd>
+          </div>
+          <div>
+            <dt>Author</dt>
+            <dd>{skill.data.author}</dd>
+          </div>
+          <div>
+            <dt>License</dt>
+            <dd>{skill.data.license}</dd>
+          </div>
+          <div>
+            <dt>Last verified</dt>
+            <dd>{formatVerifiedDate(skill.data.last_verified)}</dd>
+          </div>
+        </dl>
+      </div>
+    </aside>
+  </div>
+</BaseLayout>
+
+<script>
+  import { track } from "../../../lib/analytics";
+
+  const button = document.querySelector<HTMLButtonElement>("[data-copy-skill]");
+  const status = document.querySelector<HTMLElement>("[data-copy-status]");
+  button?.addEventListener("click", async () => {
+    const raw = button.dataset.raw;
+    if (!raw) return;
+    try {
+      const response = await fetch(raw);
+      if (!response.ok) throw new Error("Raw markdown unavailable");
+      const text = await response.text();
+      await navigator.clipboard.writeText(text);
+      if (status) status.textContent = "Copied SKILL.md to the clipboard.";
+      track("copy_skill_md");
+    } catch {
+      if (status) status.textContent = "Copy failed. Open the raw Markdown link and copy it manually.";
+    }
+  });
+
+  for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-track]")) {
+    link.addEventListener("click", () => {
+      const eventName = link.dataset.track;
+      if (
+        eventName === "view_raw_md" ||
+        eventName === "test_in_claude" ||
+        eventName === "test_in_chatgpt"
+      ) {
+        track(eventName);
+      }
+    });
+  }
+</script>
