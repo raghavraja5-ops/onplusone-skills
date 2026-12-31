@@ -1,0 +1,32 @@
+---
+import type { SampleRun } from "../lib/sample-runs";
+
+interface Props {
+  sample: SampleRun;
+}
+
+const { sample } = Astro.props;
+---
+
+<section class="sample-run" id="sample-run" aria-labelledby="sample-run-heading">
+  <div class="sample-run-head">
+    <h2 id="sample-run-heading">Before vs. After Sample Run</h2>
+    <p>{sample.note}</p>
+  </div>
+  <div class="sample-run-grid">
+    <article class="sample-pane">
+      <p class="sample-label">Raw Input</p>
+      <pre>{sample.before}</pre>
+    </article>
+    <article class="sample-pane sample-pane-after">
+      <p class="sample-label">Skill Output</p>
+      {
+        sample.afterHtml ? (
+          <div class="sample-html" set:html={sample.afterHtml} />
+        ) : (
+          <pre>{sample.after}</pre>
+        )
+      }
+    </article>
+  </div>
+</section>

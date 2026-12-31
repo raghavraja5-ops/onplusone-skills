@@ -1,0 +1,159 @@
+---
+interface Props {
+  sample: string;
+}
+
+const { sample } = Astro.props;
+---
+
+<section class="live-checker" id="live-checker" aria-labelledby="live-checker-heading">
+  <div class="sample-run-head">
+    <h2 id="live-checker-heading">Live Copy & LinkedIn Note Checker</h2>
+    <p>Runs in the browser. No API call. Paste a draft email, LinkedIn note, or memo.</p>
+  </div>
+  <label class="sr-only" for="checker-input">Draft to check</label>
+  <textarea
+    id="checker-input"
+    class="checker-input"
+    rows="7"
+    spellcheck="false"
+    placeholder="Paste a draft email, LinkedIn note, or memo."
+  ></textarea>
+  <div class="checker-actions">
+    <button class="button button-secondary checker-sample" type="button" data-load-sample>
+      Load sample draft
+    </button>
+  </div>
+  <div class="checker-metrics" aria-live="polite">
+    <p><span class="checker-k">Characters</span> <strong data-char-count>0</strong></p>
+    <p>
+      <span class="checker-k">LinkedIn window</span>
+      <strong data-li-window data-state="empty">Paste a note</strong>
+    </p>
+    <p><span class="checker-k">Em-dashes</span> <strong data-emdash-count>0</strong></p>
+    <p><span class="checker-k">AI tells</span> <strong data-tell-count>0</strong></p>
+  </div>
+  <div class="checker-preview" data-checker-preview hidden></div>
+  <ul class="checker-swaps" data-checker-swaps hidden></ul>
+  <template data-checker-sample>{sample}</template>
+</section>
+
+<script>
+  import { track } from "../lib/analytics";
+
+  const input = document.querySelector<HTMLTextAreaElement>("#checker-input");
+  const sampleNode = document.querySelector<HTMLTemplateElement>("[data-checker-sample]");
+  const loadButton = document.querySelector<HTMLButtonElement>("[data-load-sample]");
+  const charCount = document.querySelector("[data-char-count]");
+  const liWindow = document.querySelector<HTMLElement>("[data-li-window]");
+  const emdashCount = document.querySelector("[data-emdash-count]");
+  const tellCount = document.querySelector("[data-tell-count]");
+  const preview = document.querySelector<HTMLElement>("[data-checker-preview]");
+  const swaps = document.querySelector<HTMLElement>("[data-checker-swaps]");
+
+  const phrases: Array<{ pattern: RegExp; label: string; swap: string }> = [
+    { pattern: /\bresonated\b/gi, label: "resonated", swap: "name the specific detail" },
+    { pattern: /\bexcited to\b/gi, label: "excited to", swap: "state the ask directly" },
+    { pattern: /\bleverage\b/gi, label: "leverage", swap: "use" },
+    { pattern: /\bwould love to\b/gi, label: "would love to", swap: "ask for the meeting" },
+    { pattern: /\bdelve\b/gi, label: "delve", swap: "look at" },
+    { pattern: /\bgame-changer\b/gi, label: "game-changer", swap: "name the concrete outcome" },
+    { pattern: /\bseamless\b/gi, label: "seamless", swap: "describe the actual workflow" },
+    { pattern: /\brobust\b/gi, label: "robust", swap: "name the capability" },
+    { pattern: /\butilize\b/gi, label: "utilize", swap: "use" },
+    { pattern: /\bunlock\b/gi, label: "unlock", swap: "enable or get" },
+    {
+      pattern: /\bit['’]s not\b[^,.!?]{1,48},\s*it['’]s\b/gi,
+      label: "It's not X, it's Y",
+      swap: "state Y directly",
+    },
+    { pattern: /\bthe result\?/gi, label: "The result?", swap: "delete the question and keep the answer" },
+  ];
+
+  function escapeHtml(value: string): string {
+    return value
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;");
+  }
+
+  function analyze(text: string) {
+    const chars = [...text].length;
+    const emdashes = (text.match(/—/g) ?? []).length;
+    const hits: Array<{ label: string; swap: string; match: string }> = [];
+    for (const phrase of phrases) {
+      const matches = text.match(phrase.pattern) ?? [];
+      for (const match of matches) {
+        hits.push({ label: phrase.label, swap: phrase.swap, match });
+      }
+    }
+    return { chars, emdashes, hits };
+  }
+
+  function highlight(text: string): string {
+    let html = escapeHtml(text);
+    html = html.replaceAll("—", "<mark>—</mark>");
+    for (const phrase of phrases) {
+      html = html.replace(phrase.pattern, (match) => `<mark>${match}</mark>`);
+    }
+    return html.replaceAll("\n", "<br />");
+  }
+
+  function render() {
+    if (!input) return;
+    const text = input.value;
+    const result = analyze(text);
+    if (charCount) charCount.textContent = String(result.chars);
+    if (emdashCount) emdashCount.textContent = String(result.emdashes);
+    if (tellCount) tellCount.textContent = String(result.hits.length);
+    if (liWindow) {
+      if (!text.trim()) {
+        liWindow.dataset.state = "empty";
+        liWindow.textContent = "Paste a note";
+      } else if (result.chars >= 290 && result.chars <= 300) {
+        liWindow.dataset.state = "good";
+        liWindow.textContent = `${result.chars} · in 290–300`;
+      } else if (result.chars >= 270 && result.chars <= 320) {
+        liWindow.dataset.state = "warn";
+        liWindow.textContent = `${result.chars} · outside 290–300`;
+      } else {
+        liWindow.dataset.state = "bad";
+        liWindow.textContent = `${result.chars} · outside 290–300`;
+      }
+    }
+    if (preview) {
+      preview.hidden = text.trim().length === 0;
+      preview.innerHTML = text.trim() ? highlight(text) : "";
+    }
+    if (swaps) {
+      const unique = new Map(result.hits.map((hit) => [hit.label, hit.swap]));
+      swaps.hidden = unique.size === 0;
+      swaps.innerHTML = [...unique.entries()]
+        .map(([label, swap]) => `<li><strong>${label}</strong> → ${swap}</li>`)
+        .join("");
+    }
+  }
+
+  let trackTimer = 0;
+  function scheduleTrack() {
+    window.clearTimeout(trackTimer);
+    trackTimer = window.setTimeout(() => {
+      if (input?.value.trim()) track("live_checker_run");
+    }, 400);
+  }
+
+  input?.addEventListener("input", () => {
+    render();
+    scheduleTrack();
+  });
+
+  loadButton?.addEventListener("click", () => {
+    if (!input || !sampleNode) return;
+    input.value = sampleNode.content.textContent ?? "";
+    render();
+    track("live_checker_run", { source: "sample" });
+    input.focus();
+  });
+
+  render();
+</script>

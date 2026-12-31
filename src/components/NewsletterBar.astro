@@ -1,0 +1,60 @@
+---
+import { NEWSLETTER } from "../lib/site";
+---
+
+<section class="newsletter-bar" id="fast-forward" aria-labelledby="fast-forward-heading">
+  <div class="newsletter-copy">
+    <h2 id="fast-forward-heading">Fast Forward</h2>
+    <p>1 lived skill, 1 tested GitHub skill, and 1 copy-paste gate every week. Under 300 words.</p>
+  </div>
+  <div class="newsletter-actions">
+    <form
+      class="newsletter-form"
+      data-newsletter
+      action={NEWSLETTER.subscribeUrl}
+      method="get"
+      target="_blank"
+    >
+      <label class="sr-only" for="newsletter-email">Email for Fast Forward</label>
+      <input
+        id="newsletter-email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        required
+        placeholder="Work email"
+      />
+      <button class="button" type="submit">Subscribe</button>
+    </form>
+    <p class="newsletter-alt">
+      <a
+        href={NEWSLETTER.url}
+        data-newsletter-link
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Subscribe on Substack
+      </a>
+    </p>
+  </div>
+  <p class="newsletter-status" data-newsletter-status aria-live="polite"></p>
+</section>
+
+<script>
+  import { track } from "../lib/analytics";
+
+  const form = document.querySelector<HTMLFormElement>("[data-newsletter]");
+  const link = document.querySelector<HTMLAnchorElement>("[data-newsletter-link]");
+  const status = document.querySelector<HTMLElement>("[data-newsletter-status]");
+
+  form?.addEventListener("submit", () => {
+    track("newsletter_signup", { destination: "substack_subscribe" });
+    if (status) {
+      status.textContent = "Continue on Substack to finish signup.";
+    }
+  });
+
+  link?.addEventListener("click", () => {
+    track("newsletter_signup", { destination: "substack" });
+  });
+</script>

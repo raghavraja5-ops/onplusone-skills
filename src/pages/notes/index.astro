@@ -1,0 +1,51 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { SITE } from "../../lib/site";
+import { getPublishedNotes } from "../../lib/skills";
+
+const notes = await getPublishedNotes();
+---
+
+<BaseLayout
+  title="Notes"
+  description="Operator teardowns and field notes from OnPlusOne Skills."
+  canonicalPath="/notes/"
+  current="notes"
+>
+  <section class="hero">
+    <h1>Operator teardowns, when they are ready.</h1>
+    <p class="lede">
+      This index is reserved for upcoming field notes: dated write-ups of GTM
+      motions, research drills, and Founder's Office decisions. Skills stay in
+      the directory. Notes will land here as they are published.
+    </p>
+  </section>
+
+  {
+    notes.length === 0 ? (
+      <p class="note-empty">
+        No notes published yet. The first teardowns will appear on this page
+        with a date, a short summary, and a permanent URL.
+      </p>
+    ) : (
+      <ul class="skill-list">
+        {notes.map((note) => (
+          <li class="skill-item">
+            <a class="skill-card" href={`/notes/${note.data.slug}/`}>
+              <div>
+                <h2 class="skill-title">{note.data.title}</h2>
+                <p class="skill-summary">{note.data.summary}</p>
+              </div>
+              <div class="skill-side">
+                <span class="meta-date">{note.data.date}</span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  <p class="lede" style="margin-top: 1.5rem;">
+    {SITE.byline} — {SITE.role}
+  </p>
+</BaseLayout>

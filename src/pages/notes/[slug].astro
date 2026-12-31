@@ -1,0 +1,36 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getPublishedNotes } from "../../lib/skills";
+
+export async function getStaticPaths() {
+  const notes = await getPublishedNotes();
+  return notes.map((note) => ({
+    params: { slug: note.data.slug },
+    props: { note },
+  }));
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+---
+
+<BaseLayout
+  title={note.data.title}
+  description={note.data.summary}
+  canonicalPath={`/notes/${note.data.slug}/`}
+  current="notes"
+>
+  <article class="article">
+    <p class="crumb"><a href="/notes/">Notes</a></p>
+    <p class="meta-date">{note.data.date}</p>
+    <h1>{note.data.title}</h1>
+    <section class="answer-box">
+      <p class="answer-label">Direct answer</p>
+      <p>{note.data.summary}</p>
+    </section>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
