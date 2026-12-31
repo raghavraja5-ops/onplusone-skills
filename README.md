@@ -31,6 +31,7 @@ Byline: Raghav Raja — 0-to-1 GTM & AI Operator
 | Customer Discovery Synthesis | [Open](https://skills.onplusone.in/skills/research-intel/customer-discovery-synthesis/) | [SKILL.md](https://skills.onplusone.in/raw/research-intel/customer-discovery-synthesis.md) |
 | Weekly Exec Digest | [Open](https://skills.onplusone.in/skills/founders-office/weekly-exec-digest/) | [SKILL.md](https://skills.onplusone.in/raw/founders-office/weekly-exec-digest.md) |
 | OKR Cascade Planner | [Open](https://skills.onplusone.in/skills/ops-decision-making/okr-cascade-planner/) | [SKILL.md](https://skills.onplusone.in/raw/ops-decision-making/okr-cascade-planner.md) |
+| Model Eval & SLA Router | [Open](https://skills.onplusone.in/skills/ops-decision-making/model-eval-sla-router/) | [SKILL.md](https://skills.onplusone.in/raw/ops-decision-making/model-eval-sla-router.md) |
 
 ## Guides
 

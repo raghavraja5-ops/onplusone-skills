@@ -26,6 +26,7 @@ const skills = [
   ["research-intel", "customer-discovery-synthesis"],
   ["founders-office", "weekly-exec-digest"],
   ["ops-decision-making", "okr-cascade-planner"],
+  ["ops-decision-making", "model-eval-sla-router"],
 ];
 
 const guides = [
@@ -85,8 +86,8 @@ const checks = [
   [!home.includes("Fast Forward signup opens once the newsletter endpoint is connected."), "homepage no newsletter placeholder"],
   [home.includes("Try the live copy checker"), "homepage checker jump"],
   [home.includes("llms.txt"), "homepage llms.txt link"],
-  [home.includes("All (21)"), "homepage all filter count"],
-  [home.includes("Lived Skills (16)"), "homepage lived lane"],
+  [home.includes("All (22)"), "homepage all filter count"],
+  [home.includes("Lived Skills (17)"), "homepage lived lane"],
   [home.includes("Curated (5)"), "homepage curated lane"],
   [home.includes("/guides/ai-skills-for-founders-office-and-eir/"), "homepage guide link"],
   [home.includes("/compare/cursor-skills-vs-claude-skills-for-operators/"), "homepage cursor compare link"],

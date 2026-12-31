@@ -281,6 +281,20 @@ Q1 OKR 2: cut onboarding time to 7 days. Baseline 14. Leading indicator: day-3 a
 Q1 OKR 3: close the security packet. Binary key result. Kill: legal review not started by 15 Jan.`,
     note: "Synthetic OKR cascade. Slogans become quarterly key results with leading indicators and kill criteria.",
   },
+  "model-eval-sla-router": {
+    before:
+      "Switch the extraction agent to the top chat model. It is smarter. We can deal with rate limits later. Promo pricing is probably fine through next quarter.",
+    after: `Workflow: invoice-field extraction. SLA: p95 <= 3.0s, RPM >= 60, paid cap $2.00 / 1k docs.
+Benchmark: task-matched document index, checked 31 Dec 2026.
+
+Primary: Model North. Score 81. p95 2.4s. RPM 60. $1.80. Pass.
+Fallback: Model East. Score 76. p95 1.9s. RPM 120. $0.90. Pass.
+Dropped: Model West. Score 84, but p95 4.8s and RPM 20.
+Dropped: Model Free. Promo expires 2027-01-07 and RPD is too low.
+
+Smoke test: 4 cases, including one multi-page scan. Primary 4/4 schema-valid. Fallback 4/4. Cut over after the fallback path is wired.`,
+    note: "Synthetic model audit. A higher chat-style score loses to SLA gates, and cutover waits for the smoke test.",
+  },
 };
 
 export const CHECKER_SLUGS = new Set([
