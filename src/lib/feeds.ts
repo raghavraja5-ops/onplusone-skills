@@ -1,3 +1,4 @@
+import { GUIDES } from "./guides";
 import { SITE, absoluteUrl, rawSkillPath, skillPath } from "./site";
 import {
   getPublishedNotes,
@@ -28,6 +29,10 @@ export async function buildLlmsTxt(): Promise<string> {
             `- [${note.data.title}](/notes/${note.data.slug}/): ${note.data.summary}`,
         );
 
+  const guideLines = GUIDES.map(
+    (guide) => `- [${guide.title}](${guide.path}): ${guide.directAnswer}`,
+  );
+
   return `# ${SITE.name}
 
 > ${SITE.description}
@@ -45,6 +50,10 @@ ${skillLines.join("\n")}
 ## Skills (HTML)
 
 ${htmlLines.join("\n")}
+
+## Guides
+
+${guideLines.join("\n")}
 
 ## Notes
 
@@ -74,6 +83,19 @@ export async function buildLlmsFullTxt(): Promise<string> {
     }),
   );
 
+  const guideChunks = GUIDES.map((guide) =>
+    [
+      `# ${guide.title}`,
+      "",
+      `Canonical: ${absoluteUrl(guide.path)}`,
+      "",
+      guide.directAnswer,
+      "",
+      "## FAQ",
+      ...guide.faqs.flatMap((faq) => [`- ${faq.question}`, `  ${faq.answer}`]),
+    ].join("\n"),
+  );
+
   return `# ${SITE.name}
 
 > ${SITE.description}
@@ -83,6 +105,12 @@ Base URL: ${SITE.url}/
 This file concatenates every published skill, including YAML frontmatter, for agent consumption.
 
 ${chunks.join("\n\n---\n\n")}
+
+---
+
+# Guides
+
+${guideChunks.join("\n\n---\n\n")}
 `;
 }
 
@@ -96,6 +124,7 @@ export async function buildSitemapXml(): Promise<string> {
     { loc: absoluteUrl("/notes/"), lastmod: today },
     { loc: absoluteUrl("/llms.txt"), lastmod: today },
     { loc: absoluteUrl("/llms-full.txt"), lastmod: today },
+    ...GUIDES.map((guide) => ({ loc: absoluteUrl(guide.path), lastmod: today })),
   ];
 
   for (const skill of skills) {

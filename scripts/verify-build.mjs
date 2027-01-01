@@ -16,7 +16,26 @@ const skills = [
   ["founders-office", "linkedin-media-and-visuals"],
   ["research-intel", "firecrawl-buying-signal-scraper"],
   ["ops-decision-making", "firecrawl-pricing-changelog-monitor"],
+  ["founders-office", "board-deck-prep"],
+  ["founders-office", "investor-update-writer"],
+  ["research-intel", "competitor-battlecard"],
+  ["founders-office", "hiring-scorecard-builder"],
+  ["gtm-outbound", "qbr-one-pager"],
+  ["gtm-outbound", "sales-call-debrief"],
+  ["ops-decision-making", "vendor-negotiation-playbook"],
+  ["research-intel", "customer-discovery-synthesis"],
+  ["founders-office", "weekly-exec-digest"],
+  ["ops-decision-making", "okr-cascade-planner"],
+  ["ops-decision-making", "model-eval-sla-router"],
 ];
+
+const guides = [
+  "guides/ai-skills-for-founders-office-and-eir/index.html",
+  "compare/cursor-skills-vs-claude-skills-for-operators/index.html",
+  "compare/mcp-servers-vs-markdown-skills/index.html",
+];
+
+const indexNowKey = "9c4dc16e91e10ca4fef7c9967cffbc92";
 
 const required = [
   "index.html",
@@ -26,6 +45,8 @@ const required = [
   "sitemap.xml",
   "og.png",
   "og.svg",
+  `${indexNowKey}.txt`,
+  ...guides,
   ...skills.flatMap(([category, slug]) => [
     `skills/${category}/${slug}/index.html`,
     `raw/${category}/${slug}.md`,
@@ -65,9 +86,12 @@ const checks = [
   [!home.includes("Fast Forward signup opens once the newsletter endpoint is connected."), "homepage no newsletter placeholder"],
   [home.includes("Try the live copy checker"), "homepage checker jump"],
   [home.includes("llms.txt"), "homepage llms.txt link"],
-  [home.includes("All (11)"), "homepage all filter count"],
-  [home.includes("Lived Skills (6)"), "homepage lived lane"],
+  [home.includes("All (22)"), "homepage all filter count"],
+  [home.includes("Lived Skills (17)"), "homepage lived lane"],
   [home.includes("Curated (5)"), "homepage curated lane"],
+  [home.includes("/guides/ai-skills-for-founders-office-and-eir/"), "homepage guide link"],
+  [home.includes("/compare/cursor-skills-vs-claude-skills-for-operators/"), "homepage cursor compare link"],
+  [home.includes("/compare/mcp-servers-vs-markdown-skills/"), "homepage mcp compare link"],
   [home.includes("4 pre-send gates · 7.0+ score bar"), "homepage outbound proof"],
   [home.includes("5-tool routing · multi-source email check"), "homepage research proof"],
   [home.includes("Observed vs. Inferred split"), "homepage competitor proof"],
@@ -97,6 +121,33 @@ for (const [category, slug] of skills) {
     [sitemap.includes(`/raw/${category}/${slug}.md`), `sitemap raw ${slug}`],
   );
 }
+
+for (const guide of [
+  "/guides/ai-skills-for-founders-office-and-eir/",
+  "/compare/cursor-skills-vs-claude-skills-for-operators/",
+  "/compare/mcp-servers-vs-markdown-skills/",
+]) {
+  checks.push(
+    [sitemap.includes(guide), `sitemap ${guide}`],
+    [llms.includes(guide), `llms.txt ${guide}`],
+    [llmsFull.includes(guide), `llms-full.txt ${guide}`],
+  );
+}
+
+for (const rel of guides) {
+  const html = await readFile(path.join(dist, rel), "utf8");
+  checks.push(
+    [html.includes("Direct answer"), `${rel} direct answer`],
+    [html.includes("<table"), `${rel} comparison table`],
+    [html.includes("FAQPage"), `${rel} FAQ schema`],
+    [html.includes("Article"), `${rel} Article schema`],
+    [html.includes("Fast Forward"), `${rel} newsletter`],
+    [html.includes("https://onplusoneskills.substack.com/subscribe"), `${rel} substack subscribe`],
+  );
+}
+
+const keyFile = await readFile(path.join(dist, `${indexNowKey}.txt`), "utf8");
+checks.push([keyFile.trim() === indexNowKey, "indexnow key file"]);
 
 for (const [category, slug] of skills) {
   const html = await readFile(
@@ -162,6 +213,7 @@ const publicFiles = [
   "llms.txt",
   "llms-full.txt",
   ...skills.map(([category, slug]) => `skills/${category}/${slug}/index.html`),
+  ...guides,
 ];
 
 for (const rel of publicFiles) {

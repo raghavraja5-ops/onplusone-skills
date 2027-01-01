@@ -1,0 +1,92 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import NewsletterBar from "../../components/NewsletterBar.astro";
+import { buildGuideJsonLd, guideByPath } from "../../lib/guides";
+
+const guide = guideByPath("/compare/cursor-skills-vs-claude-skills-for-operators/");
+const jsonLd = buildGuideJsonLd(guide);
+---
+
+<BaseLayout
+  title={guide.title}
+  description={guide.description}
+  canonicalPath={guide.path}
+  jsonLd={jsonLd}
+  current="guides"
+>
+  <article class="article">
+    <p class="crumb">
+      <a href="/">Skills</a>
+      <span> / </span>
+      <span>Compare</span>
+    </p>
+    <h1>{guide.title}</h1>
+    <section class="answer-box" aria-labelledby="direct-answer">
+      <p class="answer-label" id="direct-answer">Direct answer</p>
+      <p>{guide.directAnswer}</p>
+    </section>
+
+    <div class="prose">
+      <h2>Comparison</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Need</th>
+            <th>Cursor skills</th>
+            <th>Claude skills</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Best input</td>
+            <td>Repo files, diffs, local notes, and tool output</td>
+            <td>Transcripts, memos, board packs, and pasted SKILL.md</td>
+          </tr>
+          <tr>
+            <td>How the skill loads</td>
+            <td>Project skill or rule beside the source of truth</td>
+            <td>Paste the file or open the raw Markdown URL</td>
+          </tr>
+          <tr>
+            <td>Strong operator jobs</td>
+            <td>
+              <a href="/skills/ops-decision-making/firecrawl-pricing-changelog-monitor/">pricing monitors</a>,
+              research folders, and changelog diffs
+            </td>
+            <td>
+              <a href="/skills/gtm-outbound/sales-call-debrief/">call debriefs</a>,
+              <a href="/skills/founders-office/investor-update-writer/">investor updates</a>,
+              and board narratives
+            </td>
+          </tr>
+          <tr>
+            <td>Weak fit</td>
+            <td>A one-off memo with no local files</td>
+            <td>A multi-file repo change that must stay consistent</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Matching skills:
+        <a href="/skills/founders-office/copy-editing/">Copy Editing</a>,
+        <a href="/skills/gtm-outbound/b2b-outbound/">B2B Outbound</a>,
+        and
+        <a href="/skills/research-intel/b2b-research/">B2B Research</a>.
+      </p>
+    </div>
+
+    <section class="faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">FAQ</h2>
+      {
+        guide.faqs.map((faq) => (
+          <details class="faq-item">
+            <summary>{faq.question}</summary>
+            <p>{faq.answer}</p>
+          </details>
+        ))
+      }
+    </section>
+
+    <NewsletterBar />
+  </article>
+</BaseLayout>

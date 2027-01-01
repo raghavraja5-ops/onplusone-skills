@@ -1,0 +1,105 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import NewsletterBar from "../../components/NewsletterBar.astro";
+import { buildGuideJsonLd, guideByPath } from "../../lib/guides";
+
+const guide = guideByPath("/guides/ai-skills-for-founders-office-and-eir/");
+const jsonLd = buildGuideJsonLd(guide);
+---
+
+<BaseLayout
+  title={guide.title}
+  description={guide.description}
+  canonicalPath={guide.path}
+  jsonLd={jsonLd}
+  current="guides"
+>
+  <article class="article">
+    <p class="crumb">
+      <a href="/">Skills</a>
+      <span> / </span>
+      <span>Guides</span>
+    </p>
+    <h1>{guide.title}</h1>
+    <section class="answer-box" aria-labelledby="direct-answer">
+      <p class="answer-label" id="direct-answer">Direct answer</p>
+      <p>{guide.directAnswer}</p>
+    </section>
+
+    <div class="prose">
+      <h2>Start with the operating cadence</h2>
+      <p>
+        Founder's Office, EIR, and Chief of Staff operators usually own the weekly brief,
+        the board pack, the investor note, hiring loops, and quarterly goals. Install those
+        skills before adding specialist GTM playbooks.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Operator job</th>
+            <th>Start with this skill</th>
+            <th>Use it when</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Friday founder brief</td>
+            <td><a href="/skills/founders-office/weekly-exec-digest/">Weekly Exec Digest</a></td>
+            <td>Slack, Linear, and CRM updates need one scannable page.</td>
+          </tr>
+          <tr>
+            <td>Board narrative</td>
+            <td><a href="/skills/founders-office/board-deck-prep/">Board Deck Prep</a></td>
+            <td>Metrics and leadership notes must become a 10-slide pack.</td>
+          </tr>
+          <tr>
+            <td>Investor communication</td>
+            <td><a href="/skills/founders-office/investor-update-writer/">Investor Update Writer</a></td>
+            <td>The monthly note needs highlights, lowlights, KPIs, and asks.</td>
+          </tr>
+          <tr>
+            <td>Hiring loop</td>
+            <td><a href="/skills/founders-office/hiring-scorecard-builder/">Hiring Scorecard Builder</a></td>
+            <td>A vague founder brief must become 90-day outcomes.</td>
+          </tr>
+          <tr>
+            <td>Quarterly goals</td>
+            <td><a href="/skills/ops-decision-making/okr-cascade-planner/">OKR Cascade Planner</a></td>
+            <td>A 12-month goal must become three quarterly OKRs.</td>
+          </tr>
+          <tr>
+            <td>Competitive deal</td>
+            <td><a href="/skills/research-intel/competitor-battlecard/">Competitor Battlecard</a></td>
+            <td>A seller needs landmines, talk tracks, and trap questions.</td>
+          </tr>
+          <tr>
+            <td>Model choice and SLA routing</td>
+            <td><a href="/skills/ops-decision-making/model-eval-sla-router/">Model Eval & SLA Router</a></td>
+            <td>An agent workflow needs a Primary and Fallback model under hard SLA gates.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Related GTM skills:
+        <a href="/skills/gtm-outbound/sales-call-debrief/">Sales Call Debrief</a>,
+        <a href="/skills/gtm-outbound/qbr-one-pager/">QBR One-Pager</a>,
+        and
+        <a href="/skills/research-intel/customer-discovery-synthesis/">Customer Discovery Synthesis</a>.
+      </p>
+    </div>
+
+    <section class="faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">FAQ</h2>
+      {
+        guide.faqs.map((faq) => (
+          <details class="faq-item">
+            <summary>{faq.question}</summary>
+            <p>{faq.answer}</p>
+          </details>
+        ))
+      }
+    </section>
+
+    <NewsletterBar />
+  </article>
+</BaseLayout>
