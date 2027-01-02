@@ -27,6 +27,7 @@ const skills = [
   ["founders-office", "weekly-exec-digest"],
   ["ops-decision-making", "okr-cascade-planner"],
   ["ops-decision-making", "model-eval-sla-router"],
+  ["gtm-outbound", "outbound-objection-analyzer"],
 ];
 
 const guides = [
@@ -86,9 +87,9 @@ const checks = [
   [!home.includes("Fast Forward signup opens once the newsletter endpoint is connected."), "homepage no newsletter placeholder"],
   [home.includes("Try the live copy checker"), "homepage checker jump"],
   [home.includes("llms.txt"), "homepage llms.txt link"],
-  [home.includes("All (22)"), "homepage all filter count"],
+  [home.includes("All (23)"), "homepage all filter count"],
   [home.includes("Lived Skills (17)"), "homepage lived lane"],
-  [home.includes("Curated (5)"), "homepage curated lane"],
+  [home.includes("Curated (6)"), "homepage curated lane"],
   [home.includes("/guides/ai-skills-for-founders-office-and-eir/"), "homepage guide link"],
   [home.includes("/compare/cursor-skills-vs-claude-skills-for-operators/"), "homepage cursor compare link"],
   [home.includes("/compare/mcp-servers-vs-markdown-skills/"), "homepage mcp compare link"],
@@ -98,6 +99,7 @@ const checks = [
   [home.includes("5 sweeps + AI-tell table"), "homepage copy-editing proof"],
   [home.includes("3–5 question frontier rounds"), "homepage grilling proof"],
   [home.includes("3 pricing axes · staged price-increase rollout"), "homepage pricing proof"],
+  [home.includes("9-type objection taxonomy · 2-of-3 smokescreen rule"), "homepage objection proof"],
   [home.includes("11-step evidence workflow · buyer vs rep reason split"), "homepage win-loss proof"],
   [home.includes("3-question proof intake · 5-angle hooks · 10/10 gate"), "homepage linkedin content proof"],
   [home.includes("2-second 4:5 cards · max 4 blocks · PNG audit"), "homepage linkedin media proof"],

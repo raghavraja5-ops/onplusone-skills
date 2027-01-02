@@ -295,6 +295,31 @@ Dropped: Model Free. Promo expires 2027-01-07 and RPD is too low.
 Smoke test: 4 cases, including one multi-page scan. Primary 4/4 schema-valid. Fallback 4/4. Cut over after the fallback path is wired.`,
     note: "Synthetic model audit. A higher chat-style score loses to SLA gates, and cutover waits for the smoke test.",
   },
+  "outbound-objection-analyzer": {
+    before: `Inbox dump, last 6 weeks, founder sequence.
+- "We already use Ledgerly."
+- "Too expensive."
+- "Where did you get my number?"
+- "Maybe next quarter."
+Rep note: "Price is the main objection. Discount the first reply."
+No thread IDs, no reply-mix counts, recovery described as "pretty good."`,
+    after: `Scope: founder sequence, last 6 weeks. Goal: meeting. Replies received: 48.
+
+Reply mix (n = 48)
+- objection 18, wrong_fit 9, not_interested 8, question 6, interested 4, auto_ooo 3.
+
+Top objections (n = 18)
+- price_budget 7/18. Recovery suppressed: n = 7 is below 10.
+- competitor_in_place 5/18. Recovery suppressed: n = 5 is below 10.
+- channel_trust 3/18. Recovery suppressed: n = 3 is below 10.
+
+Wrong-fit verdict: 6/9 not-icp-junior. Raise the seniority floor.
+
+Handling: price_budget replies discounted on first touch. Grade: fail. Dig with "Expensive compared to what?"
+
+Upstream fix: price named too early. First-touch price_budget is 5/7. Remove the number from step 1 and lead with the job. Do not edit the live campaign from this analysis.`,
+    note: "Synthetic reply set. The skill ranks objections with n, splits wrong-fit from objections, and proposes a sequence fix without editing a live campaign.",
+  },
 };
 
 export const CHECKER_SLUGS = new Set([
